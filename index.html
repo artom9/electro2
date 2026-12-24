@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЭлектроСити — интернет-магазин техники для дома, стройки и дачи в Челябинске</title>
+  <meta name="description" content="ЭлектроСити — официальный интернет-магазин техники РЕСАНТА, HUTER, ВИХРЬ и EUROLUX. Климатическая техника, электроинструменты, сварочное и насосное оборудование, садовая техника с доставкой по Челябинску.">
+  <meta name="theme-color" content="#0B1630">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/products.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+
+  <!-- ============ SVG SPRITE ============ -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/><path d="M6.5 8.5v3M17.5 8.5v3M6.5 15h.01M17.5 15h.01"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h2.5l2.6 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21 7H6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-chev-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+    <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7L16.2 9.6"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><rect x="1.5" y="5" width="13" height="11" rx="1.6"/><path d="M14.5 9h4l3 3.2V16h-7z"/><circle cx="6" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2.2" fill="#fff"/><circle cx="16" cy="12" r="2.2" fill="#fff"/><circle cx="10" cy="18" r="2.2" fill="#fff"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M3 7l9 6.5L21 7"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 1 1 21 11.5z"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="6.8" cy="6.8" r="2.6"/><circle cx="17.2" cy="17.2" r="2.6"/></symbol>
+    <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M10 13.5V5a2 2 0 0 1 4 0v8.5a4 4 0 1 1-4 0z"/><path d="M12 9v5"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M3 8.5h11.5v6H3z"/><path d="M14.5 10.5H19l2.5-2v6L19 12.5h-4.5"/><path d="M6.5 14.5V19H4.5v-4.5"/><path d="M8 8.5V7h3v1.5"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14 0 10-5 15-13 15"/><path d="M5 19c3-5 6-8 10-10"/></symbol>
+    <symbol id="i-bricks" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="5" rx="1"/><rect x="13" y="4" width="8" height="5" rx="1"/><rect x="8" y="10" width="8" height="5" rx="1"/><rect x="3" y="16" width="8" height="5" rx="1"/><rect x="13" y="16" width="8" height="5" rx="1"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.6L13 2z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 2.7s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 9.7 12 2.7 12 2.7z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M4.5 15.5l1.6-4.6A2.3 2.3 0 0 1 8.3 9.5h7.4a2.3 2.3 0 0 1 2.2 1.4l1.6 4.6"/><rect x="3" y="15" width="18" height="4.5" rx="2"/><circle cx="7" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#app">Перейти к содержимому</a>
+
+  <!-- ============ TOP BAR ============ -->
+  <div class="topbar">
+    <div class="container topbar__in">
+      <button class="topbar__city" type="button" data-info="contacts">
+        <svg class="icon"><use href="#i-pin"></use></svg>
+        <span>Челябинск</span>
+      </button>
+      <nav class="topbar__links" aria-label="Информация для покупателей">
+        <a href="#/catalog" data-info="dostavka">Оплата и доставка</a>
+        <a href="#/catalog" data-info="garantia">Гарантия</a>
+        <a href="#/catalog" data-info="service">Сервисный центр</a>
+        <a href="#/catalog" data-info="contacts">Контакты</a>
+      </nav>
+      <div class="topbar__right">
+        <span class="topbar__hours"><svg class="icon"><use href="#i-clock"></use></svg> Пн–Вс: 9:00–20:00</span>
+        <a class="topbar__phone" href="tel:+73512001515">+7 (351) 200-15-15</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="container header__main">
+      <a href="#/" class="logo" aria-label="ЭлектроСити — на главную">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#0B1630"/><path d="M26.5 7L13 27h9.5L21 41l14-21.5h-9.8L26.5 7z" fill="#FFD23F"/></svg>
+        </span>
+        <span class="logo__text">
+          <span class="logo__name">Электро<b>Сити</b></span>
+          <span class="logo__tag">техника для жизни</span>
+        </span>
+      </a>
+
+      <button class="catalog-btn" id="catalogBtn" type="button" aria-expanded="false" aria-controls="megaMenu">
+        <svg class="icon"><use href="#i-grid"></use></svg>
+        <span>Каталог</span>
+        <svg class="icon catalog-btn__chev"><use href="#i-chev-down"></use></svg>
+      </button>
+
+      <div class="search" id="search">
+        <form class="search__form" id="searchForm" role="search" autocomplete="off">
+          <svg class="icon search__ic"><use href="#i-search"></use></svg>
+          <input type="search" id="searchInput" name="q" placeholder="Найти товар, например «тепловентилятор»" aria-label="Поиск по каталогу" aria-autocomplete="list" aria-controls="searchSuggest">
+          <button class="search__submit" type="submit" aria-label="Найти"><svg class="icon"><use href="#i-arrow-right"></use></svg></button>
+        </form>
+        <div class="search__suggest" id="searchSuggest" role="listbox" hidden></div>
+      </div>
+
+      <div class="header__actions">
+        <button class="h-action h-action--compare" type="button" data-open="compare" aria-label="Сравнение товаров">
+          <span class="h-action__icon">
+            <svg class="icon"><use href="#i-compare"></use></svg>
+            <span class="badge" data-badge="compare" hidden>0</span>
+          </span>
+          <span class="h-action__label">Сравнить</span>
+        </button>
+        <button class="h-action h-action--fav" type="button" data-open="favorites" aria-label="Избранные товары">
+          <span class="h-action__icon">
+            <svg class="icon"><use href="#i-heart"></use></svg>
+            <span class="badge badge--red" data-badge="favorites" hidden>0</span>
+          </span>
+          <span class="h-action__label">Избранное</span>
+        </button>
+        <button class="h-action h-action--cart" type="button" data-open="cart" aria-label="Корзина">
+          <span class="h-action__icon">
+            <svg class="icon"><use href="#i-cart"></use></svg>
+            <span class="badge" data-badge="cart" hidden>0</span>
+          </span>
+          <span class="h-action__label h-action__label--cart">
+            <span class="h-action__sum" data-cart-sum></span>
+            <span>Корзина</span>
+          </span>
+        </button>
+        <button class="h-action h-action--login" type="button" data-open="login" aria-label="Личный кабинет">
+          <span class="h-action__icon"><svg class="icon"><use href="#i-user"></use></svg></span>
+          <span class="h-action__label" data-user-label>Войти</span>
+        </button>
+        <button class="icon-btn header__burger" id="burgerBtn" type="button" aria-label="Меню">
+          <svg class="icon"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="header__nav-wrap">
+      <div class="container">
+        <nav class="header__nav" id="headerNav" aria-label="Категории каталога"></nav>
+      </div>
+    </div>
+
+    <!-- Mega menu (desktop) -->
+    <div class="mega" id="megaMenu" aria-hidden="true">
+      <div class="container mega__inner">
+        <div class="mega__grid" id="megaGrid"></div>
+        <aside class="mega__promo">
+          <span class="mega__promo-eyebrow">Подбор техники</span>
+          <h3>Не знаете, что выбрать?</h3>
+          <p>Перезвоним за 10 минут и подберём модель под вашу задачу и бюджет.</p>
+          <button class="btn btn--primary btn--md" type="button" data-open="callback">Получить консультацию <svg class="icon"><use href="#i-arrow-right"></use></svg></button>
+          <div class="mega__promo-phone"><svg class="icon"><use href="#i-phone"></use></svg> +7 (351) 200-15-15</div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MAIN ============ -->
+  <main id="app" tabindex="-1"></main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="#/" class="logo logo--light" aria-label="ЭлектроСити — на главную">
+            <span class="logo__mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#FFD23F"/><path d="M26.5 7L13 27h9.5L21 41l14-21.5h-9.8L26.5 7z" fill="#0B1630"/></svg>
+            </span>
+            <span class="logo__text">
+              <span class="logo__name">Электро<b>Сити</b></span>
+              <span class="logo__tag">техника для жизни</span>
+            </span>
+          </a>
+          <p class="footer__about">Официальный интернет-магазин техники РЕСАНТА, HUTER, ВИХРЬ и EUROLUX. Помогаем выбирать, доставляем быстро и обслуживаем после покупки.</p>
+          <form class="subscribe" id="subscribeForm" novalidate>
+            <label class="subscribe__label" for="subscribeEmail">Акции и новинки на почту</label>
+            <div class="subscribe__row">
+              <input type="email" id="subscribeEmail" placeholder="Ваш e-mail" aria-label="E-mail для подписки">
+              <button class="btn btn--primary btn--md" type="submit" aria-label="Подписаться"><svg class="icon"><use href="#i-send"></use></svg></button>
+            </div>
+            <span class="subscribe__note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</span>
+          </form>
+          <div class="socials">
+            <a href="#/" class="social" aria-label="ВКонтакте" data-info="contacts">VK</a>
+            <a href="#/" class="social" aria-label="Telegram" data-info="contacts"><svg class="icon"><use href="#i-send"></use></svg></a>
+            <a href="#/" class="social" aria-label="Одноклассники" data-info="contacts">OK</a>
+          </div>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__title">Каталог</h4>
+          <ul class="footer__list" id="footerCats"></ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__title">Покупателям</h4>
+          <ul class="footer__list">
+            <li><a href="#/" data-info="dostavka">Оплата и доставка</a></li>
+            <li><a href="#/" data-info="garantia">Гарантия и возврат</a></li>
+            <li><a href="#/" data-info="service">Сервисный центр</a></li>
+            <li><a href="#/" data-info="rassrochka">Рассрочка и оплата</a></li>
+            <li><a href="#/" data-info="opt">Юридическим лицам</a></li>
+            <li><a href="#/" data-info="about">О компании</a></li>
+            <li><a href="#/" data-info="contacts">Контакты</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col footer__col--contacts">
+          <h4 class="footer__title">Контакты</h4>
+          <a href="tel:+73512001515" class="footer__phone">+7 (351) 200-15-15</a>
+          <a href="tel:88007001515" class="footer__phone footer__phone--small">8 (800) 700-15-15 — бесплатно по России</a>
+          <ul class="footer__contacts">
+            <li><svg class="icon"><use href="#i-pin"></use></svg><span>Челябинск, Троицкий тракт, 11, ТК «Магистральный», павильон 2/4</span></li>
+            <li><svg class="icon"><use href="#i-clock"></use></svg><span>Ежедневно с 9:00 до 20:00</span></li>
+            <li><svg class="icon"><use href="#i-mail"></use></svg><a href="mailto:info@electrocity.ru">info@electrocity.ru</a></li>
+          </ul>
+          <button class="btn btn--outline-light btn--md" type="button" data-open="callback"><svg class="icon"><use href="#i-phone"></use></svg> Заказать звонок</button>
+        </div>
+      </div>
+
+      <div class="footer__pay">
+        <span class="footer__pay-label">Принимаем к оплате</span>
+        <span class="pay-pill">МИР</span>
+        <span class="pay-pill">SberPay</span>
+        <span class="pay-pill">Visa</span>
+        <span class="pay-pill">Mastercard</span>
+        <span class="pay-pill">Наличными при получении</span>
+        <span class="pay-pill">Рассрочка 0-0-6</span>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Интернет-магазин «ЭлектроСити». Все права защищены.</span>
+        <div class="footer__bottom-links">
+          <a href="#/" data-info="privacy">Политика конфиденциальности</a>
+          <a href="#/" data-info="offer">Публичная оферта</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ MOBILE BOTTOM NAV ============ -->
+  <nav class="mobile-nav" aria-label="Мобильная навигация">
+    <a href="#/" class="mobile-nav__item" data-mnav="home"><svg class="icon"><use href="#i-home"></use></svg><span>Главная</span></a>
+    <a href="#/catalog" class="mobile-nav__item" data-mnav="catalog"><svg class="icon"><use href="#i-grid"></use></svg><span>Каталог</span></a>
+    <button class="mobile-nav__item" type="button" data-open="favorites"><span class="mobile-nav__ic"><svg class="icon"><use href="#i-heart"></use></svg><span class="badge badge--red" data-badge="favorites" hidden>0</span></span><span>Избранное</span></button>
+    <button class="mobile-nav__item" type="button" data-open="cart"><span class="mobile-nav__ic"><svg class="icon"><use href="#i-cart"></use></svg><span class="badge" data-badge="cart" hidden>0</span></span><span>Корзина</span></button>
+  </nav>
+
+  <!-- ============ LAYERS ============ -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Cart drawer -->
+  <aside class="drawer" id="panel-cart" aria-hidden="true" aria-label="Корзина">
+    <div class="drawer__head">
+      <h2 class="drawer__title">Корзина <span class="drawer__count" id="cartTitleCount"></span></h2>
+      <button class="icon-btn" type="button" data-close-panel aria-label="Закрыть корзину"><svg class="icon"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="drawer__body" id="cartBody"></div>
+    <div class="drawer__foot" id="cartFoot"></div>
+  </aside>
+
+  <!-- Favorites drawer -->
+  <aside class="drawer" id="panel-favorites" aria-hidden="true" aria-label="Избранное">
+    <div class="drawer__head">
+      <h2 class="drawer__title">Избранное <span class="drawer__count" id="favTitleCount"></span></h2>
+      <button class="icon-btn" type="button" data-close-panel aria-label="Закрыть избранное"><svg class="icon"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="drawer__body" id="favBody"></div>
+  </aside>
+
+  <!-- Compare drawer -->
+  <aside class="drawer drawer--wide" id="panel-compare" aria-hidden="true" aria-label="Сравнение товаров">
+    <div class="drawer__head">
+      <h2 class="drawer__title">Сравнение товаров <span class="drawer__count" id="compareTitleCount"></span></h2>
+      <button class="icon-btn" type="button" data-close-panel aria-label="Закрыть сравнение"><svg class="icon"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="drawer__body" id="compareBody"></div>
+  </aside>
+
+  <!-- Mobile menu drawer -->
+  <aside class="drawer drawer--left" id="panel-menu" aria-hidden="true" aria-label="Меню">
+    <div class="drawer__head">
+      <h2 class="drawer__title">Меню</h2>
+      <button class="icon-btn" type="button" data-close-panel aria-label="Закрыть меню"><svg class="icon"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="drawer__body" id="menuBody"></div>
+  </aside>
+
+  <!-- Quick view modal -->
+  <div class="modal" id="modal-quick" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Быстрый просмотр товара">
+    <div class="modal__dialog modal__dialog--quick" id="quickBody"></div>
+  </div>
+
+  <!-- Checkout modal -->
+  <div class="modal" id="modal-checkout" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Оформление заказа">
+    <div class="modal__dialog" id="checkoutBody"></div>
+  </div>
+
+  <!-- Callback modal -->
+  <div class="modal" id="modal-callback" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Заказать звонок">
+    <div class="modal__dialog" id="callbackBody"></div>
+  </div>
+
+  <!-- One click modal -->
+  <div class="modal" id="modal-oneclick" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Купить в один клик">
+    <div class="modal__dialog" id="oneClickBody"></div>
+  </div>
+
+  <!-- Info modal -->
+  <div class="modal" id="modal-info" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Информация">
+    <div class="modal__dialog modal__dialog--text" id="infoBody"></div>
+  </div>
+
+  <!-- Article modal -->
+  <div class="modal" id="modal-article" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Статья">
+    <div class="modal__dialog modal__dialog--article" id="articleBody"></div>
+  </div>
+
+  <!-- Login modal -->
+  <div class="modal" id="modal-login" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Личный кабинет">
+    <div class="modal__dialog modal__dialog--sm" id="loginBody"></div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+    <button class="lightbox__close icon-btn" type="button" data-lightbox="close" aria-label="Закрыть"><svg class="icon"><use href="#i-close"></use></svg></button>
+    <button class="lightbox__nav lightbox__nav--prev icon-btn" type="button" data-lightbox="prev" aria-label="Предыдущее фото"><svg class="icon"><use href="#i-chev-left"></use></svg></button>
+    <img class="lightbox__img" id="lightboxImg" src="" alt="">
+    <button class="lightbox__nav lightbox__nav--next icon-btn" type="button" data-lightbox="next" aria-label="Следующее фото"><svg class="icon"><use href="#i-chev-right"></use></svg></button>
+    <div class="lightbox__counter" id="lightboxCounter"></div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- Scroll to top -->
+  <button class="to-top" id="toTop" type="button" aria-label="Наверх"><svg class="icon"><use href="#i-arrow-up"></use></svg></button>
+
+</body>
+</html>
